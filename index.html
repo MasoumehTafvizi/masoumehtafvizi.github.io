@@ -57,19 +57,19 @@ aside{border:0}
 #drawer.open:before{transform:scaleX(0);transition-delay:.28s}
 .drawerBody{height:100%;overflow:auto;scrollbar-width:thin;padding:clamp(106px,26.5dvh,26vw) 19.7% max(5.5dvh,24px);display:flex;flex-direction:column}
 .drawerHeading{color:#aaa;font:400 clamp(12px,1vw,22px)/1.45 Arial;border-bottom:1px solid #969696;text-transform:uppercase}
-.drawerLinks{margin:auto 0 0;padding-top:clamp(24px,6.6dvh,6vw)}
+.drawerLinks{margin:0;padding-top:clamp(16px,3dvh,44px)}
 .drawerLinks a{display:block;position:relative;font:400 clamp(36px,min(4.2vw,6.7dvh),108px)/1.55 Arial;letter-spacing:-.025em;transition:translate .38s}
 .drawerLinks a:before{content:'';position:absolute;left:-.53em;top:calc(50% - .085em);width:.17em;aspect-ratio:1;border-radius:50%;background:white;transform:scale(0);transition:transform .28s}
 #drawer a:hover{color:white}
 .drawerLinks a:is(:hover,:focus-visible):before{transform:scale(1)}
 .drawerLinks a:is(:hover,:focus-visible){translate:.08em}
-.drawerSocial{display:flex;flex-wrap:wrap;gap:12px clamp(24px,3vw,60px);font-size:clamp(13px,1vw,22px);margin-top:4px}
+.drawerSocial{display:flex;flex-wrap:wrap;gap:12px clamp(24px,3vw,60px);font-size:clamp(13px,1vw,22px);margin-top:auto;padding-top:12px}
 #drawer .drawerSocial a:hover{color:var(--mint)}
 #shade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .55s;z-index:10;touch-action:pan-y pinch-zoom}
 #shade.active{opacity:.085;pointer-events:auto}
 #menu[aria-expanded=true]:before{background:#0ec491}
 #menu[aria-expanded=true] span{height:1.5px}
-@media(max-width:680px){#drawer{width:91vw}.drawerBody{padding: max(106px,20dvh) 15% max(32px,8dvh)}.drawerLinks{margin:auto 0}.drawerLinks a{font-size:clamp(32px,min(10.5vw,7dvh),64px)}}
+@media(max-width:680px){#drawer{width:91vw}.drawerBody{padding: max(106px,20dvh) 15% max(32px,8dvh)}.drawerLinks{margin:0}.drawerLinks a{font-size:clamp(32px,min(10.5vw,7dvh),64px)}}
 @media(max-height:560px){.drawerBody{padding:85px 15% 20px}.drawerLinks{padding-top:12px}.drawerLinks a{font-size:32px;line-height:1.45}}
 
 #projects{margin-top:9vw}article.feature{background:#e2f6ef;border-radius:4px}
@@ -185,7 +185,7 @@ footer{background:var(--b)}footer a:hover{color:var(--mint)}
 <div id="filters"></div><div id="list"></div>
 <a class="btn" target="_blank" rel="noopener noreferrer" href="https://github.com/MasoumehTafvizi?tab=repositories">All repositories ↗</a></section>
 <section class="resume" id="about"><div><h2 class="displayTitle">Abou<i>t</i> Me</h2>
-<a class="btn solid" href="Data-CV.pdf" download>Data Engineer CV ↓</a><br><a class="btn" href="Software-CV.pdf" download>Software Developer CV ↓</a><figure style="margin:0"><canvas width="1050" height="1000" aria-label="Rotating blue wireframe sculpture"></canvas><div class="row"><label>Fig. 01 / Data in motion</label><button id="pause">Pause Ⅱ</button></div></figure></div>
+<a class="btn solid" href="Data-CV.pdf?v=5b4e724649" download="Masoumeh-Tafvizi-Data-CV.pdf">Data Engineer CV ↓</a><br><a class="btn" href="Software-CV.pdf?v=da4ca2ebec" download="Masoumeh-Tafvizi-Software-CV.pdf">Software Developer CV ↓</a><figure style="margin:0"><canvas width="1050" height="1000" aria-label="Rotating blue wireframe sculpture"></canvas><div class="row"><label>Fig. 01 / Data in motion</label><button id="pause">Pause Ⅱ</button></div></figure></div>
 <div><h3>Software Developer · Bluebeetech</h3><label>Oct 2023 – May 2025 / Turin</label>
 <p>I helped redesign a fintech CRM for lawyers, clients and internal teams. I connected frontend components to REST APIs, tested endpoints with Swagger and Postman, and used Docker to keep development environments consistent.</p>
 <p>I also built 60 Apache Superset dashboards, using SQL to turn CRM records into reports the team could use to track performance.</p>
@@ -246,14 +246,14 @@ cards.forEach((card,i)=>{
 const intro=$('header p'),original=intro.textContent,cta=$('header .btn:nth-of-type(2)');
 const modes=[
  ['Overview',original,'View both CVs','#about',0],
- ['Software','I build web applications and connect them to APIs. At Bluebeetech, I helped redesign a fintech CRM to support people in different roles.','Software CV ↓','Software-CV.pdf',0],
- ['Data','I turn raw records into reporting tables. My Databricks pipeline takes six CRM and ERP datasets through three layers into 15 Delta tables.','Data CV ↓','Data-CV.pdf',1]
+ ['Software','I build web applications and connect them to APIs. At Bluebeetech, I helped redesign a fintech CRM to support people in different roles.','Software CV ↓','Software-CV.pdf?v=da4ca2ebec',0],
+ ['Data','I turn raw records into reporting tables. My Databricks pipeline takes six CRM and ERP datasets through three layers into 15 Delta tables.','Data CV ↓','Data-CV.pdf?v=5b4e724649',1]
 ];
 modes.forEach(([title,copy,link,url,first],i)=>{
  const b=document.createElement('button');b.textContent=title;
  b.onclick=()=>{
   for(const x of $('#roles').children)x.setAttribute('aria-pressed',x===b);
-  intro.textContent=copy;cta.textContent=link;cta.href=url;if(i)cta.download=i===1?"Software-CV.pdf":"Data-CV.pdf";else cta.removeAttribute("download");
+  intro.textContent=copy;cta.textContent=link;cta.href=url;if(i)cta.download=i===1?"Masoumeh-Tafvizi-Software-CV.pdf":"Masoumeh-Tafvizi-Data-CV.pdf";else cta.removeAttribute("download");
   filters.firstChild.click();
   list.append(...cards);if(first)list.prepend(cards[first]);
  };
