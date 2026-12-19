@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masoumeh Tafvizi — Software Development & Data Engineering</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;--b:#314cef;--l:#d5d5cd}body{margin:auto;background:#f8f7f2;color:#15161a;font:16px/1.55 Arial,sans-serif}main,nav,footer>div{width:min(88%,1240px);margin:auto}nav,.row,aside{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}nav,aside{padding:21px 0;border-bottom:1px solid var(--l);font-size:14px}nav b{font:bold 26px Arial;letter-spacing:-2px}a{text-decoration:none;color:inherit}a:hover,i,em{color:var(--b)}em{font-style:normal}i{font-family:Georgia;font-weight:400}header{display:grid;grid-template-columns:54% 46%;align-items:center;padding:65px 0}small,label{font:12px/1.6 monospace;letter-spacing:1px;text-transform:uppercase}small:before{content:'● ';color:var(--b)}h1,h2,h3{font-weight:500;line-height:.96;letter-spacing:-.07em;margin:24px 0}h1{font-size:clamp(66px,8.8vw,130px);font-weight:600}h2{font-size:clamp(45px,6.4vw,95px)}h3{font-size:32px;letter-spacing:-.045em}header p,.lead{font-size:clamp(20px,1.9vw,28px);line-height:1.35;letter-spacing:-.035em;max-width:530px}header p{margin-bottom:32px}.btn,button{display:inline-block;border:1px solid var(--l);padding:11px 19px;border-radius:32px;font:14px Arial;background:none;color:inherit;cursor:pointer;margin:3px 4px 3px 0}.btn:hover,button:hover,[aria-pressed=true],.solid{background:var(--b);border-color:var(--b);color:white}.solid:hover{background:#171717}canvas{width:100%;display:block}aside,section{border-top:1px solid var(--l)}section,footer{padding:78px 0}#list{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:30px}article{border-top:1px solid var(--l);padding:26px 0}article p,.resume p{color:#51535e;max-width:58ch}article label{color:var(--b)}article a{display:inline-block;border-bottom:1px solid;font-size:14px}article.feature{grid-column:1/-1;background:#e2e7ff;padding:5%;border:0;border-radius:14px}article.feature:not([hidden]){display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%}article.feature h3{font-size:52px}.panel{background:white;padding:7%;border-radius:12px;box-shadow:0 12px 35px #23369420;font-size:13px}.panel div{padding:12px 0;border-top:1px solid #eee;display:flex;justify-content:space-between}.panel b{display:block;font:italic 28px Georgia;margin-bottom:16px}.panel span{color:#1a705c}.resume{display:grid;grid-template-columns:36% 1fr;gap:6%}.resume h3{margin-top:0}.resume hr{border:0;border-top:1px solid var(--l);margin:35px 0}footer{background:#243ad6;color:white}footer a:hover{color:#d8eaff}footer .row{margin-top:40px}footer>a{overflow-wrap:anywhere}
+@media(max-width:760px){header,.resume,#list,article.feature:not([hidden]){grid-template-columns:1fr;gap:24px}header{padding:45px 0 20px}h1{font-size:14vw}nav .btn{display:none}nav .row{gap:12px}figure{max-width:380px;margin:auto}section{padding:54px 0}article.feature{padding:24px}article.feature h3{font-size:40px}button{padding:9px 13px}aside small{font-size:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.portrait{width:93%;justify-self:end;display:block;border-radius:48% 48% 5% 5%;box-shadow:8px 9px var(--b)}
+.resume figure{padding-top:30px;max-width:330px}
+@media(max-width:760px){.portrait{justify-self:center;max-width:375px;margin:6px 0 20px}.resume figure{display:none}}
+#roles{display:inline-flex;background:#e9e9e5;border-radius:28px;padding:4px;margin:0 0 15px}
+#roles button{margin:0;border:none;padding:10px 15px}
+button,.btn,.portrait{transition:transform .22s,background-color .22s,color .22s}
+button:active,.btn:active{transform:scale(.96)}
+button:disabled{opacity:.45;cursor:default}
+details{margin-top:18px}summary{cursor:pointer;color:var(--b);font-size:15px}
+details[open] p{font-size:15px}
+.demo{background:#eeefea;border-radius:15px;padding:20px;margin-top:24px}
+.demo section{padding:10px 0;border:none}
+.demo button,.panel button{padding:10px 14px;border-color:#c3c4c6}
+output{display:block;font-size:15px;line-height:1.55}
+input{width:85px;border:1px solid #bbb;border-radius:10px;padding:10px;font:18px monospace;margin:0 0 12px 10px}
+.qty{align-items:center;margin-top:12px}.qty output{font-size:22px}
+.panel .qty button{font-size:20px;min-width:46px}
+@media(min-width:761px){#list article:first-child:not(.feature){grid-column:1/-1}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.portrait:hover{transform:rotate(1.5deg) scale(1.02)}}
+html{--b:#081b23;--mint:#14cf99;--l:#d9ddde;scroll-padding-top:30px}
+body{background:#fafafa;color:#101214}
+main,nav,footer>div{width:min(80%,1380px)}
+nav{border:0;padding:36px 0;justify-content:start;gap:6vw}
+nav .btn{display:none}nav b{font:500 17px Arial;letter-spacing:-.6px}
+nav a,.row a,article a{background:linear-gradient(var(--mint),var(--mint)) left bottom/0 2px no-repeat;transition:background-size .45s}
+nav a:hover,.row a:hover,article a:hover{background-size:100% 2px}
+header{min-height:75svh;padding:4vw 0 7vw;grid-template-columns:56% 44%}
+h1,h2,h3{font-weight:500;letter-spacing:-.055em;line-height:1.04}
+i{font:inherit;color:inherit}small:before,em{color:#08795d}
+.portrait{border-radius:50%;aspect-ratio:1;object-fit:cover;box-shadow:none}
+#roles{background:#eee}#roles button{font-size:13px}
+aside{border:0}
+#story{display:grid;grid-template-columns:47% 25% 21%;column-gap:5%;padding:10vh 0 8vh;width:87.5%;margin:auto;border:0;align-items:start}
+#story p{margin:0;color:#090909;font-size:clamp(28px,2.4vw,48px);line-height:1.31;letter-spacing:-.023em}
+#story p+p{color:#70747e;font-size:clamp(18px,1.48vw,30px);line-height:1.5;letter-spacing:-.01em}
+.orb,#menu{border:0;border-radius:50%;display:grid;place-items:center;aspect-ratio:1;position:relative;overflow:hidden;isolation:isolate;transition:translate .46s cubic-bezier(.22,1,.36,1),scale .35s,color .35s}
+.orb{background:var(--b);color:white;width:100%;font-size:clamp(16px,1.3vw,26px);align-self:end;margin:0 0 -35%;box-shadow:0 24px 48px #06182014}
+#menu{position:fixed;top:3.2vw;right:2.4vw;z-index:12;background:var(--mint);width:clamp(62px,6.3vw,128px);padding:0;margin:0;box-shadow:0 4px 24px #081b230a}
+#menu span{width:39%;height:2px;position:absolute;background:white;transform:translateY(-5px);transition:transform .4s}
+#menu span+span{transform:translateY(5px)}
+#menu[aria-expanded=true] span{transform:rotate(45deg)}
+#menu[aria-expanded=true] span+span{transform:rotate(-45deg)}
+#drawer{position:fixed;inset:0 0 0 auto;width:min(100%,520px);padding:clamp(110px,16vh,200px) 7vw 45px;background:#081b23;z-index:11;color:white;overflow:auto;visibility:hidden;transform:translateX(101%);transition:transform .58s cubic-bezier(.7,0,.2,1),visibility .58s}
+#drawer.open{visibility:visible;transform:none}
+#drawer a{display:block;font:400 clamp(32px,3.8vw,60px)/1.5 Arial;letter-spacing:-.05em;transition:translate .4s,color .4s}
+#drawer a:is(:hover,:focus-visible){translate:12px;color:var(--mint)}
+#shade{position:fixed;inset:0;background:#00121855;z-index:10}
+#projects{margin-top:9vw}article.feature{background:#e2f6ef;border-radius:4px}
+.panel,.demo{border-radius:5px}
+footer{background:var(--b)}footer a:hover{color:var(--mint)}
+.btn,button:not(#menu){position:relative;isolation:isolate;overflow:hidden;vertical-align:middle;transition:translate .42s cubic-bezier(.2,1,.3,1),color .35s,transform .28s}
+.btn:before,.orb:before,button:before{content:'';position:absolute;inset:-10% -5%;z-index:-1;background:var(--mint);border-radius:50%;transform:translateY(110%);transition:transform .55s cubic-bezier(.22,1,.36,1),border-radius .55s}
+#menu:before{background:#125b51}
+:is(.btn,.orb,button):is(:hover,:focus-visible):before{transform:none;border-radius:0}
+:is(.btn,.orb,button:not(#menu)):is(:hover,:focus-visible){color:#061b21}
+:is(.orb,#menu):active{scale:.93}
+:focus-visible{outline:3px solid #078766;outline-offset:5px}
+@media(max-width:850px){
+ main,nav,footer>div{width:87%}nav .row{display:none}#menu{top:16px;right:16px}
+ header{grid-template-columns:1fr;padding:25px 0 40px}header h1{font-size:14vw}.portrait{width:80%;justify-self:center}
+ #story{width:100%;grid-template-columns:1fr 32%;gap:30px 6%;padding:70px 0}
+ #story p:first-child{grid-column:1/-1;font-size:clamp(29px,6vw,42px)}
+ #story p+p{font-size:17px}.orb{margin:0;font-size:14px}
+ #roles button{padding:10px 12px}.btn{padding:12px 14px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .rise{opacity:0;transform:translateY(32px);transition:opacity 1s,transform 1.15s cubic-bezier(.2,.7,.2,1)}
+ .rise.shown{opacity:1;transform:none}
+ .word{display:inline-block;opacity:.08;transform:translateY(.32em);transition:opacity .72s,transform .85s cubic-bezier(.2,.8,.2,1);transition-delay:var(--delay)}
+ .word.shown{opacity:1;transform:none}
+}
+@media(prefers-reduced-motion:reduce),print{*,:before{transition:none!important;translate:none!important}.word,.rise{opacity:1;transform:none}}
+
+#contact{background:#1d1e20;min-height:100svh;display:grid;align-items:center;padding:clamp(100px,10vw,210px) 0;color:#fff}
+#contact>div{width:min(69vw,1410px);container-type:inline-size}
+#contact p{margin:0 0 2.4cqw;font-size:clamp(16px,1.86cqw,28px);line-height:1.48;max-width:25em}
+.talk{position:relative;border-bottom:1px solid #878787}
+#contact h2{margin:0;font:700 14.5cqw/1 Arial;letter-spacing:-.043em;white-space:nowrap}
+.talk svg{position:absolute;right:-1%;top:-14%;width:3%;transition:transform .5s}
+.talk:has(.orb:is(:hover,:focus-visible)) svg{transform:translate(-9px,9px)}
+#contact .orb{position:absolute;left:65.7%;bottom:-12cqw;width:20.5%;margin:0;background:#11c995;box-shadow:none;font-size:clamp(14px,1.86cqw,28px);font-weight:500;color:white}
+#contact .orb:before{background:#fff}
+#contact .orb:is(:hover,:focus-visible){color:#081b23}
+.channels{margin-top:16cqw;display:flex;flex-wrap:wrap;gap:2.3cqw}
+#contact .btn{border-color:#a1a1a4;border-radius:99px;margin:0;padding:2.15cqw 2.35cqw;font-size:clamp(14px,1.85cqw,27px);overflow-wrap:anywhere;max-width:100%}
+#contact .btn:is(:hover,:focus-visible){color:#081b23;background:#1d1e20;border-color:var(--mint)}
+@media(max-width:850px){
+ #contact>div{width:85vw}#contact p{margin-bottom:8cqw;max-width:85%}
+ #contact h2{font-size:17cqw;line-height:1.4}
+ #contact .orb{left:auto;right:3%;bottom:-24cqw;width:32cqw}
+ .talk svg{width:6%;top:-15%;right:2%}
+ .channels{margin-top:34cqw;gap:14px}
+ #contact .btn{padding:16px 18px}
+}
+
+.displayTitle{color:black;font-weight:650;letter-spacing:-.055em;line-height:1.13}
+#projects .displayTitle{font-size:min(8vw,138px);width:fit-content;margin:4vw auto 6vw;position:relative;white-space:nowrap}
+.displayTitle i{font:italic 1.24em/.7 Georgia,serif;color:var(--mint);letter-spacing:-.03em}
+.displayTitle sup{font-size:.2em;position:absolute;top:-.95em;left:100%;letter-spacing:0}
+#about .displayTitle{font-size:min(5.5vw,95px);margin-top:0}
+.channels{align-items:flex-start;row-gap:52px}
+#contact .channels .btn{border-color:#a6a7ac;background:transparent;color:white;transition:color .3s,translate .4s}
+#contact .channels .btn:before{display:none}
+#contact .channels .btn:is(:hover,:focus-visible){color:var(--mint)}
+.copyBox{position:relative;max-width:100%}
+#hint{position:absolute;left:0;top:calc(100% + 12px);width:100%;text-align:center;text-transform:uppercase;letter-spacing:.035em;font-weight:600;font-size:clamp(12px,1.3cqw,20px);color:#abafb7;opacity:0;transform:translateY(-5px);transition:opacity .25s,transform .25s;pointer-events:none}
+.copyBox:is(:hover,:focus-within,.active) #hint{opacity:1;transform:none}
+.facts{display:grid;grid-template-columns:1fr 1.6fr 3fr;gap:24px;margin:clamp(96px,12cqw,190px) 0 0}
+.facts dt{text-transform:uppercase;color:#a0a4ad;font-size:clamp(13px,1.25cqw,20px);margin-bottom:16px}
+.facts dd{margin:0;display:flex;flex-wrap:wrap;gap:1.5em;font-size:clamp(17px,1.85cqw,28px);font-variant-numeric:tabular-nums}
+@media(max-width:760px){#projects .displayTitle{font-size:9vw;margin:42px auto}#about .displayTitle{font-size:13vw}.facts{grid-template-columns:1fr 1fr}.facts div:last-child{grid-column:1/-1}.facts dt{margin-bottom:6px}}
+@media(hover:none){#hint{opacity:1;transform:none}}
+
+@media(prefers-reduced-motion:no-preference){
+ .rise:not(.shown),.word:not(.shown){transition:none}
+ .rise:focus-within{opacity:1;transform:none}
+}
+
+.demo form,.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.demo form input{flex:1;width:100%;min-width:110px;margin:0;font:15px Arial}
+.controls input[type=checkbox]{width:auto;margin:0;accent-color:#08795d}
+.controls input[type=number]{margin:0;flex:1;min-width:70px}
+.controls{justify-content:space-between}
+.controls select{background:white;border:1px solid #bbb;padding:10px 6px;border-radius:9px;color:#081b23}
+.thread,.checks{margin:12px 0;max-height:175px;overflow:auto;font-size:14px;overflow-wrap:anywhere}
+.thread div{background:white;border-radius:14px;padding:10px 14px;margin:6px 0;width:fit-content;max-width:92%}
+.thread .mine{margin-left:auto;background:#081b23;color:white}
+.prompts button{padding:8px 10px;font-size:13px}
+.demo progress{width:100%;accent-color:#08795d}
+#chatbot{scroll-margin-top:35px}
+
+.controls select{appearance:none;-webkit-appearance:none;padding:11px 33px 11px 12px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23081b23' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 12px center}
+.score{margin:8px 0;font-variant-numeric:tabular-nums}
+.score progress{display:block;height:12px;margin:6px 0}
+.score:first-child progress{accent-color:#596477}
+@media(forced-colors:active){.controls select{appearance:auto;background:none}}
+</style>
+<body id="top">
+<button id="menu" aria-label="Open menu" aria-controls="drawer" aria-expanded="false"><span></span><span></span></button>
+<div id="shade" hidden></div><div id="drawer" inert><a href="#top">Home</a><a href="#story">My story</a><a href="#projects">Projects</a><a href="#about">About & CVs</a><a href="#contact">Contact</a></div>
+<nav><a href="#top"><b>© Masoumeh Tafvizi</b></a><div class="row"><a href="#projects">Projects</a><a href="#about">About & CVs</a><a href="#contact">Contact</a></div><a class="btn" target="_blank" rel="noopener noreferrer" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=masoumeh.tafviziii%40gmail.com">Let’s talk ↗</a></nav>
+<main><header><div><small>Turin, Italy · Open to relocation</small>
+<h1>Masoumeh<br><i>Tafvizi.</i></h1>
+<div id="roles" role="group" aria-label="Career focus"></div><p aria-live="polite">I build web applications and use Python and SQL to turn raw business data into reports people can use.</p>
+<a class="btn solid" href="#projects">Explore my work ↓</a> <a class="btn" href="#about">View both CVs</a></div>
+<img class="portrait" src="portrait.webp" alt="Masoumeh Tafvizi" fetchpriority="high"></header>
+<aside><div class="row"><a target="_blank" rel="noopener noreferrer" href="https://github.com/MasoumehTafvizi">GitHub ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/masoumeh-tafvizi/">LinkedIn ↗</a></div><small>Software Development & Data Engineering</small></aside>
+<section id="story"><p>Hi, I’m Masoumeh Tafvizi. I started out building software for people working in finance. While creating dashboards for them, I found myself tracing the numbers back to their source. That curiosity led me to data engineering. Today I build both the tools people use and the pipelines behind them.</p>
+<p>I studied Computer Engineering at Politecnico di Torino. My work brings together web development, SQL reporting and data engineering with Python and Spark.</p>
+<a class="orb" href="#about">About me</a></section>
+<section id="projects"><h2 class="displayTitle">Featured Projec<i>t</i>s<sup aria-label="8 projects">(8)</sup></h2>
+<div id="filters"></div><div id="list"></div>
+<a class="btn" target="_blank" rel="noopener noreferrer" href="https://github.com/MasoumehTafvizi?tab=repositories">All repositories ↗</a></section>
+<section class="resume" id="about"><div><h2 class="displayTitle">Abou<i>t</i> Me</h2>
+<a class="btn solid" href="Data-CV.pdf" download>Data Engineer CV ↓</a><br><a class="btn" href="Software-CV.pdf" download>Software Developer CV ↓</a><figure style="margin:0"><canvas width="1050" height="1000" aria-label="Rotating blue wireframe sculpture"></canvas><div class="row"><label>Fig. 01 / Data in motion</label><button id="pause">Pause Ⅱ</button></div></figure></div>
+<div><h3>Software Developer · Bluebeetech</h3><label>Oct 2023 – May 2025 / Turin</label>
+<p>I helped redesign a fintech CRM for lawyers, clients and internal teams. I connected frontend components to REST APIs, tested endpoints with Swagger and Postman, and used Docker to keep development environments consistent.</p>
+<p>I also built 60 Apache Superset dashboards, using SQL to turn CRM records into reports the team could use to track performance.</p>
+<hr><h3>BSc in Computer Engineering</h3><label>Politecnico di Torino / March 2026</label>
+<p>Selected coursework included Databases, Algorithms & Data Structures, Object-Oriented Programming, Operating Systems, Computer Networks and Computer Architecture.</p>
+<a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/masoumeh-tafvizi/details/courses/"><em>Courses on LinkedIn ↗</em></a>
+<hr><h3>Tools & training</h3><p>Python, SQL, JavaScript, Vue.js, Java, Git, Docker, MySQL, Databricks, PySpark, Delta Lake and Unity Catalog.</p>
+<p>DataCamp · Data Engineer Certification, Introduction to PySpark and Introduction to Apache Airflow in Python.</p><label>Languages / English & Italian</label></div></section></main>
+<footer id="contact"><div>
+<p>Have a project in mind or a role in software development or data engineering? I’d love to hear from you.</p>
+<div class="talk"><h2>Let's talk</h2>
+<svg aria-hidden="true" viewBox="0 0 32 32"><path d="M27 5 5 27M5 12v15h15" stroke="currentColor" fill="none" stroke-width="2.4"/></svg>
+<a class="orb" target="_blank" rel="noopener noreferrer" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=masoumeh.tafviziii%40gmail.com">Send a mail</a></div>
+<div class="channels">
+<div class="copyBox"><button id="copyMail" class="btn" aria-describedby="hint">masoumeh.tafviziii@gmail.com</button><span id="hint" role="status">Click to copy</span></div>
+<a class="btn" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/masoumeh-tafvizi/">LinkedIn ↗</a></div>
+<dl class="facts"><div><dt>Loc</dt><dd>TURIN, IT</dd></div><div><dt>Local time</dt><dd><time id="turin"></time></dd></div>
+<div><dt>Socials</dt><dd><a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/masoumeh-tafvizi/">LinkedIn</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/MasoumehTafvizi">GitHub</a></dd></div></dl>
+</div></footer>
+<script>
+const projects=[
+['ShopOps','Software','shopops-ecommerce','Nuxt · E-commerce','I built an Italian storefront and an English admin dashboard for a simulated retailer. Staff can update inventory, spot low stock and compare web prices with simulated Amazon listings.'],
+['Medallion Lakehouse','Data','databricks-medallion-lakehouse-pipeline','Databricks · PySpark · Spark SQL','I transformed six CRM and ERP sources into 15 Delta tables. The Gold layer connects sales to customer and product dimensions for reporting.'],
+['Local AI Chatbot','AI','20-Chat-Bot-Llama','Ollama · Qwen · Streamlit','Chat with a local model, keep conversation history within a session and switch between streamed and complete responses.'],
+['Website Availability Checker','Software','14-Website-Availability-Checker','Python · HTTP · Streamlit','Check multiple websites concurrently. The app standardizes URLs and reports connection failures alongside successful checks.'],
+['Currency Converter','Software','12-Currency-Converter','Python · REST API','Convert amounts using exchange rates from an external API. Cached responses reduce repeat requests.'],
+['YouTube Downloader','Software','11-YouTube-Downloader','Python · pytube','A command-line tool that accepts a video URL and reports download progress for offline viewing.'],
+['Monty Hall Simulator','Simulation','05-Monty-Hall-Simulator','Python · Probability','Does switching doors improve your odds of winning the car? My Python simulator lets you play the Monty Hall problem in a terminal. Here you can also compare both strategies across thousands of random trials.'],
+['Number to Words','Software','13-Number-To-Word','Python · Recursion','A recursive utility that breaks an integer into smaller groups to spell it out in English. For example, 42 becomes “forty-two.”']
+];
+const illustration='<div class="panel"><b>CasaDemo Italia</b><div>Inventory <em>Sample view</em></div><div>Ceramic vase <span>In stock</span></div><div>Table lamp <strong>Low stock</strong></div><div>Linen cushion <span>In stock</span></div></div>';
+const list=document.querySelector('#list');
+list.innerHTML=projects.map(([name,type,path,stack,summary],n)=>`<article><div><label>0${n+1} / ${n?stack:'Final project · '+stack}</label><h3>${name}</h3><p>${summary}</p><a aria-label="View ${name} on GitHub" target="_blank" rel="noopener noreferrer" href="https://github.com/MasoumehTafvizi/${path}">View on GitHub ↗</a></div>${n?'':illustration}</article>`).join('');
+const filters=document.querySelector('#filters');
+for(const type of ['All','Software','Data','AI','Simulation']){
+ const b=document.createElement('button');b.textContent=type==='All'?'All 08':type==='Data'?'Data Engineering':type;
+ b.onclick=()=>{for(const x of filters.children)x.setAttribute('aria-pressed',x===b);projects.forEach((p,i)=>list.children[i].hidden=type!=='All'&&type!==p[1])};
+ filters.append(b)
+}
+filters.firstChild.click();
+const $=s=>document.querySelector(s);
+const details=[
+'Two views share an inventory. Customers browse the Italian catalogue while staff manage prices, stock alerts and simulated marketplace listings in English.',
+'Databricks Jobs runs dependent notebooks in sequence. Unity Catalog organizes the schemas and tables. Try the steps below to follow one illustrative sale.',
+'Ollama runs Qwen locally. Streamlit keeps a session history and can display tokens as they arrive or wait for the full reply.',
+'The Python app normalizes addresses, then uses ThreadPoolExecutor to check several URLs at once. Each result can report its own connection error.',
+'The app requests exchange rates and caches responses so multiple conversions can reuse one lookup. A cached rate reflects its retrieval time.',
+'The command-line app accepts a video link and uses pytube for retrieval. The terminal gives feedback while the download runs.',
+'One door hides a car and two hide goats. After you pick, the host knows where the car is and always opens another door with a goat. Staying wins only if you picked the car first (1 in 3). Switching wins whenever you picked a goat first (2 in 3). The simulation scores both strategies on the same trials, so each trial gives exactly one strategy a win. Run it again to see how the observed rates vary.',
+'The function splits hundreds from the remainder, then handles tens and units. Try the three-digit browser example below.'
+];
+const cards=[...list.children];
+cards.forEach((card,i)=>{
+ const d=document.createElement('details');
+ d.innerHTML='<summary>How it works</summary><p>'+details[i]+'</p>';
+ card.firstChild.append(d);
+});
+const intro=$('header p'),original=intro.textContent,cta=$('header .btn:nth-of-type(2)');
+const modes=[
+ ['Overview',original,'View both CVs','#about',0],
+ ['Software','I build web applications and connect them to APIs. At Bluebeetech, I helped redesign a fintech CRM to support people in different roles.','Software CV ↓','Software-CV.pdf',0],
+ ['Data','I turn raw records into reporting tables. My Databricks pipeline takes six CRM and ERP datasets through three layers into 15 Delta tables.','Data CV ↓','Data-CV.pdf',1]
+];
+modes.forEach(([title,copy,link,url,first],i)=>{
+ const b=document.createElement('button');b.textContent=title;
+ b.onclick=()=>{
+  for(const x of $('#roles').children)x.setAttribute('aria-pressed',x===b);
+  intro.textContent=copy;cta.textContent=link;cta.href=url;if(i)cta.download=i===1?"Software-CV.pdf":"Data-CV.pdf";else cta.removeAttribute("download");
+  filters.firstChild.click();
+  list.append(...cards);if(first)list.prepend(cards[first]);
+ };
+ $('#roles').append(b)
+});
+$('#roles button').click();
+cards[0].className='feature';
+function stockLabel(n){return n===0?'Sold out':n<4?'Low stock':'In stock'}
+const panel=$('.panel');
+panel.innerHTML='<b>CasaDemo Italia</b><label>Inventory demo · Table lamp</label><div class="qty"><button aria-label="Remove one lamp">−</button><output aria-live="polite"></output><button aria-label="Add one lamp">+</button></div><div>Storefront <span></span></div><button>Reset stock</button>';
+let qty=3;
+const [minus,plus,reset]=panel.querySelectorAll('button');
+function stock(n){
+ qty=Math.max(0,Math.min(99,n));
+ panel.querySelector('output').textContent=qty+' units';
+ const badge=panel.querySelector('span');badge.textContent=stockLabel(qty);badge.style.color=qty<4?'#a13e12':'#15634c';
+ minus.disabled=!qty;plus.disabled=qty===99
+}
+minus.onclick=()=>stock(qty-1);plus.onclick=()=>stock(qty+1);reset.onclick=()=>stock(3);stock(qty);
+function demo(i,html){
+ const div=document.createElement('div');div.className='demo';div.innerHTML=html;cards[i].append(div);return div
+}
+{
+const chat=demo(2,'<label>Chat preview · scripted replies</label><div class="thread" role="log"></div><div class="prompts"><button>What is ETL?</button><button>What is an API?</button><button>Give an example</button></div><form><input required maxlength="160" placeholder="Ask about ETL or APIs" aria-label="Chat question"><button>Send</button></form><div class="controls"><label><input type="checkbox"> Stream replies</label><button>Clear</button></div>');
+cards[2].id='chatbot';
+let topic='',timer;
+function answer(question){
+ const q=question.toLowerCase();
+ if(/\b(apis?|rest)\b/.test(q))topic='api';
+ else if(/etl|pipeline|lakehouse/.test(q))topic='etl';
+ else if(!/example|more|how/.test(q))return 'Try asking “What is ETL?” or “What is an API?” Then ask for an example.';
+ if(!topic)return 'Choose ETL or APIs first so I can give you a relevant example.';
+ if(/example|more|how/.test(q))return topic==='api'?'A currency converter asks an exchange-rate API for the current euro-to-dollar rate and uses it to convert your amount.':'A sales pipeline reads orders from CSV files, removes duplicates and loads the cleaned orders into a reporting table.';
+ return topic==='api'?'An API defines how applications can request data or actions from one another.':'ETL means extract, transform and load. It collects data, prepares it for analysis and stores it in a new location.';
+}
+const log=chat.querySelector('.thread'),form=chat.querySelector('form'),stream=chat.querySelector('[type=checkbox]');
+stream.checked=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+function bubble(text,mine=false){
+ const el=document.createElement('div');el.textContent=text;el.className=mine?'mine':'reply';log.append(el);log.scrollTop=log.scrollHeight;return el
+}
+function reset(){clearInterval(timer);log.replaceChildren();topic='';form.reset();stream.checked=!matchMedia('(prefers-reduced-motion: reduce)').matches;bubble('Pick a topic, then ask for an example.')}
+function ask(q){
+ if(!q.trim())return;
+ clearInterval(timer);bubble(q,true);const result=answer(q),response=bubble('');
+ if(!stream.checked){response.textContent=result;log.scrollTop=log.scrollHeight;return}
+ const words=result.split(' ');timer=setInterval(()=>{response.textContent+=words.shift()+' ';log.scrollTop=log.scrollHeight;if(!words.length)clearInterval(timer)},55)
+}
+form.onsubmit=e=>{e.preventDefault();ask(form.elements[0].value);form.reset()};
+chat.querySelectorAll('.prompts button').forEach(b=>b.onclick=()=>ask(b.textContent));
+chat.querySelector('.controls button').onclick=reset;reset();
+const monitor=demo(3,'<label>Simulated website checks</label><div class="checks"></div><button>Check all</button>');
+const rows=['store.example','help.example','blog.example'].map(site=>{const row=document.createElement('output');row.textContent=site+' · Ready';monitor.querySelector('.checks').append(row);return row});
+const run=monitor.querySelector('button');
+run.onclick=()=>{run.disabled=true;rows.forEach((row,i)=>{const site=row.textContent.split(' · ')[0];row.textContent=site+' · Checking…';setTimeout(()=>{row.textContent=site+' · '+['200 OK','404 Not found','Timed out'][i];if(i===2)run.disabled=false},350+i*370)})};
+const fx=demo(4,'<label>Convert currency · sample rates</label><div class="controls"><input type="number" min="0" step="any" value="100" aria-label="Amount"><select aria-label="From"></select><button aria-label="Swap currencies">⇄</button><select aria-label="To"></select></div><output aria-live="polite"></output>');
+const rates={EUR:1,USD:1.08,GBP:.85},[from,to]=fx.querySelectorAll('select'),amount=fx.querySelector('input');
+for(const select of [from,to])for(const code of Object.keys(rates))select.add(new Option(code,code));
+to.value='USD';
+function convert(){fx.querySelector('output').textContent=amount.value&&amount.validity.valid?new Intl.NumberFormat('en',{style:'currency',currency:to.value}).format(amount.value*rates[to.value]/rates[from.value]):'Enter a nonnegative amount.'}
+fx.oninput=convert;fx.querySelector('button').onclick=()=>{[from.value,to.value]=[to.value,from.value];convert()};convert();
+const video=demo(5,'<label>Download simulation · no file saved</label><div class="controls"><select aria-label="Sample video quality"><option value="12">360p · 12 MB</option><option value="28">720p · 28 MB</option><option value="48">1080p · 48 MB</option></select><button>Start demo</button></div><progress value="0" max="100" aria-label="Download progress"></progress><output>Ready</output>');
+const play=video.querySelector('button'),quality=video.querySelector('select'),bar=video.querySelector('progress'),status=video.querySelector('output');let task;
+play.onclick=()=>{if(task){clearInterval(task);task=null;quality.disabled=false;play.textContent='Restart';status.textContent='Cancelled';return}
+ quality.disabled=true;play.textContent='Cancel';bar.value=0;let done=0;
+ task=setInterval(()=>{done++;bar.value=done*100/quality.value;status.textContent=done+' / '+quality.value+' MB';if(done>=+quality.value){clearInterval(task);task=null;quality.disabled=false;play.textContent='Run again';status.textContent='Simulation complete'}},95)};
+quality.onchange=()=>{status.textContent='Ready';bar.value=0};
+}
+
+const flow=demo(1,'<label>Trace a sample sale</label><section></section><output aria-live="polite"></output>');
+const steps=[
+ ['Bronze','Raw CSV row','C042, P07, “ 02 ”, “19.50”'],
+ ['Silver','Clean and validate','Customer C042 · Product P07 · 2 units × €19.50'],
+ ['Gold','Report sales','€39.00 revenue · Sales fact linked to customer and product dimensions']
+];
+steps.forEach(([name,heading,line],i)=>{
+ const b=document.createElement('button');b.textContent=name;
+ b.onclick=()=>{for(const x of flow.querySelectorAll('button'))x.setAttribute('aria-pressed',x===b);flow.querySelector('output').innerHTML='<strong>'+heading+'</strong><br>'+line};
+ flow.querySelector('section').append(b);if(!i)b.click()
+});
+const low='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ');
+function words(n){
+ if(n<20)return low[n];
+ if(n<100)return 'x x twenty thirty forty fifty sixty seventy eighty ninety'.split(' ')[Math.floor(n/10)]+(n%10?'-'+words(n%10):'');
+ return low[Math.floor(n/100)]+' hundred'+(n%100?' '+words(n%100):'');
+}
+const converter=demo(7,'<label>Enter 0–999 <input type="text" inputmode="numeric" maxlength="3" value="342"></label><output aria-live="polite"></output>');
+const field=converter.querySelector('input');field.oninput=()=>converter.querySelector('output').textContent=/^[0-9]{1,3}$/.test(field.value)?words(Number(field.value)):'Enter a whole number from 0 to 999.';field.oninput();
+cards[6].id='monty-hall';
+const experiment=demo(6,'<label>Compare both strategies</label><div class="controls"><select aria-label="Trials"><option value="100">100 trials</option><option value="1000" selected>1,000 trials</option><option value="10000">10,000 trials</option></select><button>Run simulation</button></div><output aria-live="polite"></output>');
+function simulateHall(n){
+ let stay=0,switches=0;
+ for(let j=0;j<n;j++){
+  const car=Math.floor(Math.random()*3),choice=Math.floor(Math.random()*3);
+  const opened=hostDoor(car,choice);
+  if(choice===car)stay++;
+  if(3-choice-opened===car)switches++;
+ }
+ return [stay,switches]
+}
+function compareHall(){
+ const n=Number(experiment.querySelector('select').value);
+ const result=simulateHall(n);
+ experiment.querySelector('output').innerHTML=result.map((wins,i)=>'<div class="score">'+(i?'Switch':'Stay')+' · '+wins.toLocaleString('en-US')+' wins ('+(100*wins/n).toFixed(1)+'%)<progress aria-hidden="true" max="'+n+'" value="'+wins+'"></progress></div>').join('')+'Expected over many trials · Stay 33.3% · Switch 66.7%';
+}
+experiment.querySelector('button').onclick=compareHall;
+experiment.querySelector('select').onchange=compareHall;
+compareHall();
+
+const game=demo(6,'<label>Play one round · Find the car</label><section></section><output aria-live="polite"></output>');
+let played=0,won=0;
+function hostDoor(prize,pick){const eligible=[0,1,2].filter(x=>x!==prize&&x!==pick);return eligible[Math.floor(Math.random()*eligible.length)]}
+function round(){
+ const prize=Math.floor(Math.random()*3),buttons=game.querySelector('section'),out=game.querySelector('output');
+ buttons.replaceChildren();out.textContent='Pick a door. Wins '+won+' / '+played;
+ function add(label,fn){const b=document.createElement('button');b.textContent=label;b.onclick=fn;buttons.append(b)}
+ for(let i=0;i<3;i++)add('Door '+(i+1),()=>{
+  const reveal=hostDoor(prize,i),other=3-i-reveal;
+  out.textContent='Door '+(reveal+1)+' hides a goat. You chose door '+(i+1)+'.';
+  buttons.replaceChildren();
+  function finish(choice){
+   played++;won+=Number(choice===prize);
+   out.textContent=(choice===prize?'You won! ':'The goat wins. ')+'Car behind door '+(prize+1)+'. Wins '+won+' / '+played;
+   buttons.replaceChildren();add('Play again',round)
+  }
+  add('Stay',()=>finish(i));add('Switch to '+(other+1),()=>finish(other))
+ })
+}
+round();
+
+const c=document.querySelector('canvas'),g=c.getContext('2d'),btn=document.querySelector('#pause');
+let running=!matchMedia('(prefers-reduced-motion:reduce)').matches,t=0,last=0;
+function draw(ms){
+ if(running)requestAnimationFrame(draw);if(!c.offsetWidth)return;
+ if(ms-last<32&&last)return;last=ms;
+ g.clearRect(0,0,1050,1000);g.lineWidth=2.2;g.strokeStyle='#304cf2';
+ for(let j=0;j<138;j++){
+ const u=j*Math.PI/69,a=u+t,r=287+50*Math.cos(3*u),z=147*Math.sin(3*u);
+ g.beginPath();g.globalAlpha=.6+.33*Math.sin(a);
+ for(let k=0;k<=64;k++){
+ const v=k*Math.PI/32,R=r+124*Math.cos(v);
+ g.lineTo(525+R*Math.cos(a),500+.71*R*Math.sin(a)+.7*(z+124*Math.sin(v)));
+ }g.stroke()
+ }t+=.004
+}
+function update(){btn.textContent=running?'Pause Ⅱ':'Play ▷'}
+btn.onclick=()=>{running=!running;update();if(running)requestAnimationFrame(draw)};update();draw(0)
+const menu=$('#menu'),drawer=$('#drawer'),shade=$('#shade')
+function togglePanel(show){
+ menu.setAttribute('aria-expanded',show)
+ menu.setAttribute('aria-label',show?'Close menu':'Open menu')
+ drawer.classList.toggle('open',show)
+ drawer.inert=!show
+ shade.hidden=!show
+ for(const el of document.querySelectorAll('nav,main,footer'))el.inert=show
+ document.body.style.overflow=show?'hidden':''
+ if(show)drawer.querySelector('a').focus({preventScroll:true})
+ else menu.focus({preventScroll:true})
+}
+menu.onclick=()=>togglePanel(shade.hidden)
+shade.onclick=()=>togglePanel(false)
+drawer.onclick=e=>{if(e.target.closest('a'))togglePanel(false)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!shade.hidden)togglePanel(false)})
+const still=matchMedia('(prefers-reduced-motion:reduce)')
+if(!still.matches&&'IntersectionObserver' in window){
+ // Keep each reveal armed. A buffer prevents flicker near the viewport edges.
+ const exitWatch=new IntersectionObserver(entries=>{
+  for(const entry of entries)if(!entry.isIntersecting)entry.target.classList.remove('shown')
+ },{rootMargin:'48px 0px'})
+ const watch=new IntersectionObserver(entries=>{
+  for(const entry of entries)if(entry.isIntersecting)entry.target.classList.add('shown')
+ })
+ function replay(el){watch.observe(el);exitWatch.observe(el)}
+ for(const el of document.querySelectorAll('#story p,.resume p,footer p')){
+  const parts=el.textContent.split(' ')
+  el.replaceChildren()
+  parts.forEach((v,i)=>{
+   const w=document.createElement('span');w.textContent=v;w.className='word'
+   w.style.setProperty('--delay',Math.min(i*32,460)+'ms')
+   el.append(w,' ');replay(w)
+  })
+ }
+ document.querySelectorAll('h1,h2,.portrait,header p,article,.resume h3,footer .lead,#story .orb').forEach(el=>{
+  el.classList.add('rise');replay(el)
+ })
+}
+for(const el of document.querySelectorAll('.btn,.orb,button')){
+ el.addEventListener('pointermove',e=>{
+  if(e.pointerType!=='mouse'||still.matches)return
+  const r=el.getBoundingClientRect(),k=el.matches('.orb,#menu')?.24:.09
+  el.style.translate=(e.clientX-r.left-r.width/2)*k+'px '+(e.clientY-r.top-r.height/2)*k+'px'
+ })
+ el.addEventListener('pointerleave',()=>el.style.translate='')
+}
+
+const italyClock=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit'});
+function tick(){const clock=document.getElementById('turin');clock.textContent=clock.dateTime=italyClock.format(new Date())}
+tick();setInterval(tick,1000);
+const copyMail=document.getElementById('copyMail'),hint=document.getElementById('hint');
+let clearHint;
+copyMail.onclick=async()=>{
+ const address=copyMail.textContent;
+ let ok=false;
+ try{await navigator.clipboard.writeText(address);ok=true}catch{
+  const area=document.createElement('textarea');area.value=address;area.style.cssText='position:fixed;top:0;opacity:0';
+  document.body.append(area);area.select();
+  try{ok=document.execCommand('copy')}catch{}
+  area.remove();copyMail.focus({preventScroll:true});
+  if(!ok){const range=document.createRange();range.selectNodeContents(copyMail);const sel=getSelection();sel.removeAllRanges();sel.addRange(range)}
+ }
+ clearTimeout(clearHint);copyMail.parentElement.classList.add('active');
+ hint.textContent=ok?'Copied!':'Select and copy manually';
+ clearHint=setTimeout(()=>{hint.textContent='Click to copy';copyMail.parentElement.classList.remove('active')},2400);
+};
+</script></body></html>
