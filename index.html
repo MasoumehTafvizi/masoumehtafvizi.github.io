@@ -48,11 +48,27 @@ aside{border:0}
 #menu span+span{transform:translateY(5px)}
 #menu[aria-expanded=true] span{transform:rotate(45deg)}
 #menu[aria-expanded=true] span+span{transform:rotate(-45deg)}
-#drawer{position:fixed;inset:0 0 0 auto;width:min(100%,520px);padding:clamp(110px,16vh,200px) 7vw 45px;background:#081b23;z-index:11;color:white;overflow:auto;visibility:hidden;transform:translateX(101%);transition:transform .58s cubic-bezier(.7,0,.2,1),visibility .58s}
-#drawer.open{visibility:visible;transform:none}
-#drawer a{display:block;font:400 clamp(32px,3.8vw,60px)/1.5 Arial;letter-spacing:-.05em;transition:translate .4s,color .4s}
-#drawer a:is(:hover,:focus-visible){translate:12px;color:var(--mint)}
-#shade{position:fixed;inset:0;background:#00121855;z-index:10}
+#drawer{--arc:min(13vw,240px);--ease:cubic-bezier(.72,0,.18,1);position:fixed;inset:0 0 0 auto;width:clamp(420px,39.6vw,890px);background:#1d1e20;color:#fff;z-index:11;visibility:hidden;transform:translateX(calc(100% + var(--arc) + 2px));transition:transform .8s var(--ease),visibility 0s .8s}
+#drawer:before{content:'';position:absolute;inset:0 calc(100% - 1px) 0 auto;width:var(--arc);background:inherit;clip-path:ellipse(100% 69% at 100% 50%);transform-origin:right;transition:transform .6s cubic-bezier(.15,.55,.3,1)}
+#drawer.open{visibility:visible;transform:none;transition-delay:0s}
+#drawer.open:before{transform:scaleX(0);transition-delay:.28s}
+.drawerBody{height:100%;overflow:auto;scrollbar-width:thin;padding:clamp(106px,26.5dvh,26vw) 19.7% max(5.5dvh,24px);display:flex;flex-direction:column}
+.drawerHeading{color:#aaa;font:400 clamp(12px,1vw,22px)/1.45 Arial;border-bottom:1px solid #969696;text-transform:uppercase}
+.drawerLinks{margin:auto 0 0;padding-top:clamp(24px,6.6dvh,6vw)}
+.drawerLinks a{display:block;position:relative;font:400 clamp(36px,min(4.2vw,6.7dvh),108px)/1.55 Arial;letter-spacing:-.025em;transition:translate .38s}
+.drawerLinks a:before{content:'';position:absolute;left:-.53em;top:calc(50% - .085em);width:.17em;aspect-ratio:1;border-radius:50%;background:white;transform:scale(0);transition:transform .28s}
+#drawer a:hover{color:white}
+.drawerLinks a:is(:hover,:focus-visible):before{transform:scale(1)}
+.drawerLinks a:is(:hover,:focus-visible){translate:.08em}
+.drawerSocial{display:flex;flex-wrap:wrap;gap:12px clamp(24px,3vw,60px);font-size:clamp(13px,1vw,22px);margin-top:4px}
+#drawer .drawerSocial a:hover{color:var(--mint)}
+#shade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .55s;z-index:10;touch-action:pan-y pinch-zoom}
+#shade.active{opacity:.085;pointer-events:auto}
+#menu[aria-expanded=true]:before{background:#0ec491}
+#menu[aria-expanded=true] span{height:1.5px}
+@media(max-width:680px){#drawer{width:91vw}.drawerBody{padding: max(106px,20dvh) 15% max(32px,8dvh)}.drawerLinks{margin:auto 0}.drawerLinks a{font-size:clamp(32px,min(10.5vw,7dvh),64px)}}
+@media(max-height:560px){.drawerBody{padding:85px 15% 20px}.drawerLinks{padding-top:12px}.drawerLinks a{font-size:32px;line-height:1.45}}
+
 #projects{margin-top:9vw}article.feature{background:#e2f6ef;border-radius:4px}
 .panel,.demo{border-radius:5px}
 footer{background:var(--b)}footer a:hover{color:var(--mint)}
@@ -145,7 +161,13 @@ footer{background:var(--b)}footer a:hover{color:var(--mint)}
 </style>
 <body id="top">
 <button id="menu" aria-label="Open menu" aria-controls="drawer" aria-expanded="false"><span></span><span></span></button>
-<div id="shade" hidden></div><div id="drawer" inert><a href="#top">Home</a><a href="#story">My story</a><a href="#projects">Projects</a><a href="#about">About & CVs</a><a href="#contact">Contact</a></div>
+<div id="shade" aria-hidden="true"></div>
+<div id="drawer" role="navigation" aria-label="Main menu" inert>
+<div class="drawerBody">
+<div class="drawerHeading">Navigation</div>
+<div class="drawerLinks"><a href="#top">Home</a><a href="#story">My story</a><a href="#projects">Projects</a><a href="#about">About &amp; CVs</a><a href="#contact">Contact</a></div>
+<div class="drawerSocial"><a href="https://www.linkedin.com/in/masoumeh-tafvizi/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/MasoumehTafvizi" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+</div></div>
 <nav><a href="#top"><b>© Masoumeh Tafvizi</b></a><div class="row"><a href="#projects">Projects</a><a href="#about">About & CVs</a><a href="#contact">Contact</a></div><a class="btn" target="_blank" rel="noopener noreferrer" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=masoumeh.tafviziii%40gmail.com">Let’s talk ↗</a></nav>
 <main><header><div><small>Turin, Italy · Open to relocation</small>
 <h1>Masoumeh<br><i>Tafvizi.</i></h1>
@@ -381,16 +403,15 @@ function togglePanel(show){
  menu.setAttribute('aria-label',show?'Close menu':'Open menu')
  drawer.classList.toggle('open',show)
  drawer.inert=!show
- shade.hidden=!show
+ shade.classList.toggle('active',show)
  for(const el of document.querySelectorAll('nav,main,footer'))el.inert=show
- document.body.style.overflow=show?'hidden':''
- if(show)drawer.querySelector('a').focus({preventScroll:true})
- else menu.focus({preventScroll:true})
+ if(show)drawer.querySelector('.drawerBody').scrollTop=0
+ menu.focus({preventScroll:true})
 }
-menu.onclick=()=>togglePanel(shade.hidden)
+menu.onclick=()=>togglePanel(!drawer.classList.contains('open'))
 shade.onclick=()=>togglePanel(false)
 drawer.onclick=e=>{if(e.target.closest('a'))togglePanel(false)}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!shade.hidden)togglePanel(false)})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&drawer.classList.contains('open'))togglePanel(false)})
 const still=matchMedia('(prefers-reduced-motion:reduce)')
 if(!still.matches&&'IntersectionObserver' in window){
  // Keep each reveal armed. A buffer prevents flicker near the viewport edges.
