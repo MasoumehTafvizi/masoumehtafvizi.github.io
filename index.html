@@ -174,7 +174,7 @@ footer{background:var(--b)}footer a:hover{color:var(--mint)}
 <nav><a href="#top"><b>© Masoumeh Tafvizi</b></a><div class="row"><a href="#projects">Projects</a><a href="#about">About & CVs</a><a href="#contact">Contact</a></div><a class="btn" target="_blank" rel="noopener noreferrer" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=masoumeh.tafviziii%40gmail.com">Let’s talk ↗</a></nav>
 <main><header><div><small>Turin, Italy · Open to relocation</small>
 <h1>Masoumeh<br><i>Tafvizi.</i></h1>
-<div id="roles" role="group" aria-label="Career focus"></div><p aria-live="polite">I build web applications and use Python and SQL to turn raw business data into reports people can use.</p>
+<div id="roles" role="group" aria-label="Career focus"></div><p aria-live="polite">I’m a Computer Engineering graduate from Politecnico di Torino with professional experience in software development and a growing focus on data engineering. I build applications and data pipelines that solve real-world business problems.</p>
 <a class="btn solid" href="#projects">Explore my work ↓</a> <a class="btn" href="#about">View both CVs</a></div>
 <img class="portrait" src="portrait.webp" alt="Masoumeh Tafvizi" fetchpriority="high"></header>
 <aside><div class="row"><a target="_blank" rel="noopener noreferrer" href="https://github.com/MasoumehTafvizi">GitHub ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/masoumeh-tafvizi/">LinkedIn ↗</a></div><small>Software Development & Data Engineering</small></aside>
@@ -246,8 +246,8 @@ cards.forEach((card,i)=>{
 const intro=$('header p'),original=intro.textContent,cta=$('header .btn:nth-of-type(2)');
 const modes=[
  ['Overview',original,'View both CVs','#about',0],
- ['Software','I build web applications and connect them to APIs. At Bluebeetech, I helped redesign a fintech CRM to support people in different roles.','Software CV ↓','Software-CV.pdf?v=da4ca2ebec',0],
- ['Data','I turn raw records into reporting tables. My Databricks pipeline takes six CRM and ERP datasets through three layers into 15 Delta tables.','Data CV ↓','Data-CV.pdf?v=5b4e724649',1]
+ ['Software','I’m a Software Developer with over 1.5 years of experience building enterprise fintech applications. At Bluebeetech, I developed web interfaces, integrated REST APIs and contributed to the redesign of a CRM supporting different user roles.','Software CV ↓','Software-CV.pdf?v=da4ca2ebec',0],
+ ['Data','I build end-to-end data pipelines using Python, SQL, PySpark and Databricks. My experience ranges from developing 60 business intelligence dashboards to designing a Medallion Lakehouse that transforms raw data into analytics-ready datasets.','Data CV ↓','Data-CV.pdf?v=5b4e724649',1]
 ];
 modes.forEach(([title,copy,link,url,first],i)=>{
  const b=document.createElement('button');b.textContent=title;
